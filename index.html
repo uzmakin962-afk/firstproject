@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be Mine? 💖</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      overflow: hidden;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+    h1 {
+      color: #ff6b6b;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    #yes {
+      background: #4caf50;
+      color: white;
+    }
+    #no {
+      background: #f44336;
+      color: white;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .hidden {
+      display: none;
+    }
+    #message {
+      font-size: 22px;
+      color: #d81b60;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💖 I Really Like You! 💖</h1>
+    <p>You make my days brighter and my heart happier.</p>
+    <p>Will you go out with me?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes!</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="message" class="hidden">
+      <h2>Yay! 😍 You've made me the happiest person! 🌹</h2>
+      <p>Can't wait to see you soon!</p>
+    </div>
+  </div>
+
+  <script>
+    const yesButton = document.getElementById('yes');
+    const noButton = document.getElementById('no');
+    const message = document.getElementById('message');
+
+    // When she says "Yes"
+    yesButton.addEventListener('click', () => {
+      message.classList.remove('hidden');
+      document.querySelector('.buttons').classList.add('hidden');
+      startConfetti();
+    });
+
+    // Fun part: "No" button moves away when hovered
+    noButton.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noButton.style.position = 'absolute';
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+    });
+
+    // Simple confetti effect (using basic JS)
+    function startConfetti() {
+      const colors = ['#ff6b6b', '#4caf50', '#ffeb3b', '#2196f3', '#9c27b0'];
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'fixed';
+          confetti.style.width = '10px';
+          confetti.style.height = '10px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.top = '-10px';
+          confetti.style.borderRadius = '50%';
+          confetti.style.animation = `fall ${Math.random() * 2 + 1}s linear forwards`;
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 50);
+      }
+
+      // Add animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes fall {
+          to { transform: translateY(100vh) rotate(360deg); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  </script>
+</body>
+</html>
